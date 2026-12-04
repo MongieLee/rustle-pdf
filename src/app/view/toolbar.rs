@@ -14,12 +14,19 @@ impl App {
         let has_doc = self.doc.is_some();
         let total = self.doc.as_ref().map_or(0, |d| d.sizes.len());
         let on = |m: Message| if has_doc { Some(m) } else { None };
-        let has_matches = !self.matches.is_empty();
+        let has_matches = !self.matches.is_empty() && !self.searching;
+        let has_search =
+            !self.query.is_empty() || !self.matches.is_empty() || self.searching || self.searched;
 
-        let match_label = match (self.cur_match, self.matches.len()) {
-            (_, 0) => String::new(),
-            (Some(i), n) => format!("{}/{}", i + 1, n),
-            (None, n) => format!("{n} 项"),
+        let match_label = if self.searching {
+            "搜索中...".to_string()
+        } else {
+            match (self.cur_match, self.matches.len()) {
+                (_, 0) if self.searched => "无结果".to_string(),
+                (_, 0) => String::new(),
+                (Some(i), n) => format!("{}/{}", i + 1, n),
+                (None, n) => format!("{n} 项"),
+            }
         };
 
         let open = button(text("打开").size(13))
@@ -111,10 +118,21 @@ impl App {
         let badge: Element<Message> = if match_label.is_empty() {
             horizontal_space().width(0).into()
         } else {
-            container(text(match_label).size(12).color(style::ACCENT_HOVER))
+            let color = if self.searching || self.matches.is_empty() {
+                style::MUTED
+            } else {
+                style::ACCENT_HOVER
+            };
+            container(text(match_label).size(12).color(color))
                 .padding([3, 9])
                 .style(style::badge)
                 .into()
+        };
+
+        let clear_search: Element<Message> = if has_search {
+            tool_button("×", Some(Message::ClearSearch))
+        } else {
+            horizontal_space().width(0).into()
         };
 
         let search = row![
@@ -143,6 +161,7 @@ impl App {
                     None
                 }
             ),
+            clear_search,
         ]
         .spacing(6)
         .align_y(alignment::Vertical::Center);

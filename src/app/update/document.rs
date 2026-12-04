@@ -85,7 +85,7 @@ impl App {
         Task::none()
     }
 
-    /// Esc：依次关闭密码对话框、最近打开浮层、选区、提示条（加载中不响应）
+    /// Esc：依次关闭密码对话框、最近打开浮层、选区、搜索、提示条（加载中不响应）
     pub(super) fn on_escape(&mut self) -> Task<Message> {
         if self.opening.is_some() {
             return Task::none();
@@ -97,6 +97,12 @@ impl App {
             self.show_recent = false;
         } else if self.selection.is_some() {
             self.clear_selection();
+        } else if !self.query.is_empty()
+            || !self.matches.is_empty()
+            || self.searching
+            || self.searched
+        {
+            return self.clear_search();
         } else {
             self.toast = None;
         }
@@ -141,6 +147,9 @@ impl App {
                 self.thumb_pending.clear();
                 self.matches.clear();
                 self.cur_match = None;
+                self.searching = false;
+                self.searched = false;
+                self.search_seq += 1;
                 self.scroll_y = 0.0;
                 self.thumb_scroll_y = 0.0;
                 self.current = 0;
@@ -216,6 +225,10 @@ impl App {
         self.thumb_pending.clear();
         self.matches.clear();
         self.cur_match = None;
+        self.query.clear();
+        self.searching = false;
+        self.searched = false;
+        self.search_seq += 1;
         self.scroll_y = 0.0;
         self.thumb_scroll_y = 0.0;
         self.current = 0;

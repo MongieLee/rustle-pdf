@@ -65,6 +65,12 @@ struct App {
     query: String,
     matches: Vec<Match>,
     cur_match: Option<usize>,
+    /// 是否正在后台搜索
+    searching: bool,
+    /// 当前搜索词是否已完成搜索（用于展示“无结果”）
+    searched: bool,
+    /// 搜索请求序号：用于丢弃已取消或过期的搜索结果
+    search_seq: u64,
 
     /// 最近打开记录（持久化到磁盘）
     history: History,
@@ -142,6 +148,9 @@ impl App {
             query: String::new(),
             matches: Vec::new(),
             cur_match: None,
+            searching: false,
+            searched: false,
+            search_seq: 0,
             history: History::load(),
             show_recent: false,
             restore_page: None,

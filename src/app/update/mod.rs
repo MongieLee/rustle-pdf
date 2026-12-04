@@ -83,10 +83,12 @@ impl App {
             // ---- 搜索 ----
             Message::QueryInput(s) => {
                 self.query = s;
+                self.searched = false;
                 Task::none()
             }
             Message::SearchSubmit => self.on_search_submit(),
-            Message::SearchDone(doc_id, result) => self.on_search_done(doc_id, result),
+            Message::SearchDone(doc_id, seq, result) => self.on_search_done(doc_id, seq, result),
+            Message::ClearSearch => self.clear_search(),
             Message::NextMatch => self.next_match(),
             Message::PrevMatch => self.prev_match(),
             Message::FocusSearch => text_input::focus(search_id()),
