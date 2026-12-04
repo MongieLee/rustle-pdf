@@ -51,11 +51,11 @@ Rustle is a light desktop reader with a clean interface. The UI is built with [i
 
 ## Requirements
 
-- **macOS**, primarily tested on Apple Silicon. Intel should work but is untested.
+- **macOS** (primarily tested on Apple Silicon; Intel should work) or **Windows** (x64).
 - **Rust 1.82 or newer** (stable), installed with [rustup](https://rustup.rs).
-- A **PDFium dynamic library**. The helper script below downloads a prebuilt one from [pdfium-binaries](https://github.com/bblanchon/pdfium-binaries).
+- A **PDFium dynamic library** (`libpdfium.dylib` on macOS, `pdfium.dll` on Windows). The helper scripts below download a prebuilt one from [pdfium-binaries](https://github.com/bblanchon/pdfium-binaries).
 
-> Linux and Windows are not tested. The default UI font is PingFang SC and the packaging script is macOS-only, so some work is needed there. Contributions are welcome.
+> Linux is not tested yet. Contributions are welcome.
 
 ## Getting started
 
@@ -96,9 +96,12 @@ You can also jump to a page by typing its number in the toolbar, or click an out
 Recent files and the last page read are stored in a small text file, up to 20 entries. Delete the file to clear the history.
 
 - macOS: `~/Library/Application Support/rustle-pdf/recent.txt`
+- Windows: `%APPDATA%\rustle-pdf\recent.txt`
 - Other systems: `$XDG_CONFIG_HOME/rustle-pdf/recent.txt` (or `~/.config/rustle-pdf/recent.txt`)
 
-## Building a macOS app
+## Packaging
+
+### macOS
 
 ```bash
 ./scripts/bundle-macos.sh          # creates dist/Rustle.app
@@ -108,6 +111,15 @@ Recent files and the last page read are stored in a small text file, up to 20 en
 The script builds a release binary, puts `libpdfium.dylib` into `Contents/Frameworks`, generates the icon and `Info.plist`, and ad-hoc signs the bundle. Drag the resulting `.app` into `/Applications`. It also appears under **Open With** for PDF files.
 
 > **Signing.** The bundle is ad-hoc signed and not notarized. A build you made on your own Mac runs without a prompt. If you give the `.app` or `.dmg` to someone else, macOS Gatekeeper blocks it on first launch. They can right-click the app and choose **Open**, or allow it in **System Settings → Privacy & Security**. To distribute without warnings, sign with a Developer ID certificate and notarize the build.
+
+### Windows
+
+```powershell
+.\scripts\bundle-windows.ps1        # creates portable dist\Rustle\
+.\scripts\bundle-windows.ps1 -Zip   # also creates dist\Rustle-<version>-win-<arch>.zip
+```
+
+The script downloads `pdfium.dll` if missing, builds a release binary with the embedded icon and no console window, and copies `Rustle.exe`, `pdfium.dll`, and `LICENSE` into `dist\Rustle\`.
 
 ## Project layout
 
@@ -144,7 +156,7 @@ Design notes:
 - In double-page mode, dragging into the margin between pages does not update the selection.
 - No page rotation.
 - Double-clicking a PDF in Finder launches the app but does not open the file. Use `⌘O`, drag the file onto the window, or pass it on the command line.
-- macOS only for now (see [Requirements](#requirements)).
+- Linux is not tested yet (see [Requirements](#requirements)).
 
 ## Contributing
 

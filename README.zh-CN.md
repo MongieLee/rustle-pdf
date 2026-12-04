@@ -49,11 +49,11 @@ Rustle 是一个界面简洁的桌面阅读器。界面基于 [iced](https://ice
 
 ## 环境要求
 
-- **macOS**，主要在 Apple Silicon 上测试。Intel 理论上可用，但没有测试过。
+- **macOS**（主要在 Apple Silicon 上测试，Intel 理论上可用）或 **Windows**（x64）。
 - **Rust 1.82 或更新**（stable），用 [rustup](https://rustup.rs) 安装。
-- **PDFium 动态库**。下面的脚本会从 [pdfium-binaries](https://github.com/bblanchon/pdfium-binaries) 下载预编译版本。
+- **PDFium 动态库**（macOS 为 `libpdfium.dylib`，Windows 为 `pdfium.dll`）。下面的脚本会从 [pdfium-binaries](https://github.com/bblanchon/pdfium-binaries) 下载预编译版本。
 
-> Linux 和 Windows 没有测试过。默认界面字体是苹方，打包脚本也只支持 macOS，所以这两个平台还需要一些适配工作，欢迎贡献。
+> Linux 尚未测试，欢迎贡献。
 
 ## 快速开始
 
@@ -94,9 +94,12 @@ cargo run --release -- path/to/file.pdf  # 或直接打开文件
 最近打开的文件和上次阅读的页码保存在一个小文本文件里，最多 20 条。删除这个文件即可清空历史。
 
 - macOS：`~/Library/Application Support/rustle-pdf/recent.txt`
+- Windows：`%APPDATA%\rustle-pdf\recent.txt`
 - 其他系统：`$XDG_CONFIG_HOME/rustle-pdf/recent.txt`（或 `~/.config/rustle-pdf/recent.txt`）
 
-## 打包 macOS 应用
+## 打包应用
+
+### macOS
 
 ```bash
 ./scripts/bundle-macos.sh          # 生成 dist/Rustle.app
@@ -106,6 +109,15 @@ cargo run --release -- path/to/file.pdf  # 或直接打开文件
 脚本会编译 release 版本，把 `libpdfium.dylib` 放进 `Contents/Frameworks`，生成图标和 `Info.plist`，并做 ad-hoc 签名。把生成的 `.app` 拖进「应用程序」即可使用，它也会出现在 PDF 文件的「打开方式」里。
 
 > **关于签名。** 应用包是 ad-hoc 签名，没有公证。你在自己的 Mac 上构建的版本可以直接运行；如果把 `.app` 或 `.dmg` 发给别人，macOS 的 Gatekeeper 会在首次启动时拦截。对方可以右键点应用选「打开」，或到「系统设置 → 隐私与安全性」里放行。想无提示分发，需要用 Developer ID 证书签名并公证。
+
+### Windows
+
+```powershell
+.\scripts\bundle-windows.ps1        # 生成便携版 dist\Rustle\
+.\scripts\bundle-windows.ps1 -Zip   # 同时生成 dist\Rustle-<版本>-win-<架构>.zip
+```
+
+脚本会自动检查并下载 `pdfium.dll`，编译带图标且无控制台黑框的 release 版本，并将 `Rustle.exe`、`pdfium.dll` 与 `LICENSE` 组装到 `dist\Rustle\`。
 
 ## 项目结构
 
@@ -142,7 +154,7 @@ src/
 - 双页模式下拖到相邻页面之间的空白边距里，选区不会更新。
 - 不支持页面旋转。
 - 在 Finder 里双击 PDF 会启动应用，但不会自动打开文件。请用 `⌘O`、把文件拖进窗口，或通过命令行传参。
-- 目前只支持 macOS（见[环境要求](#环境要求)）。
+- Linux 尚未测试（见[环境要求](#环境要求)）。
 
 ## 参与贡献
 
