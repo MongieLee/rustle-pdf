@@ -16,9 +16,19 @@
 
 Rustle is a light desktop reader with a clean interface. The UI is built with [iced](https://iced.rs), and pages are rendered by [PDFium](https://pdfium.googlesource.com/pdfium/) through [pdfium-render](https://crates.io/crates/pdfium-render).
 
-<!-- Add a screenshot here once you have one:
-![Screenshot](assets/screenshot.png)
--->
+<p align="center">
+  <img src="assets/screenshots/reader.png" width="860" alt="Rustle reading a PDF in double-page mode, with the thumbnail sidebar open">
+  <br>
+  <sub>Reading in double-page mode, with page thumbnails in the sidebar and search in the toolbar.</sub>
+</p>
+
+<p align="center">
+  <img src="assets/screenshots/home.png" width="860" alt="Rustle welcome screen with the recent files list">
+  <br>
+  <sub>The welcome screen. Recent files remember the page where you stopped.</sub>
+</p>
+
+> The interface is currently in Chinese only.
 
 ## Features
 

@@ -16,9 +16,17 @@
 
 Rustle 是一个界面简洁的桌面阅读器。界面基于 [iced](https://iced.rs)，页面由 [PDFium](https://pdfium.googlesource.com/pdfium/) 通过 [pdfium-render](https://crates.io/crates/pdfium-render) 渲染。
 
-<!-- 有截图后在这里加上：
-![截图](assets/screenshot.png)
--->
+<p align="center">
+  <img src="assets/screenshots/reader.png" width="860" alt="Rustle 阅读界面：双页模式，侧边栏显示缩略图">
+  <br>
+  <sub>阅读界面：双页模式，侧边栏显示缩略图，工具栏里有搜索。</sub>
+</p>
+
+<p align="center">
+  <img src="assets/screenshots/home.png" width="860" alt="Rustle 欢迎页与最近打开列表">
+  <br>
+  <sub>欢迎页：最近打开的文件会记住上次读到的页码。</sub>
+</p>
 
 ## 功能
 
