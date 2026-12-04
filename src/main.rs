@@ -6,6 +6,11 @@
 //! - `history`：最近打开记录的持久化
 //! - `style`：配色与控件样式
 
+#![cfg_attr(
+    all(target_os = "windows", not(debug_assertions)),
+    windows_subsystem = "windows"
+)]
+
 mod app;
 mod history;
 mod pdf;

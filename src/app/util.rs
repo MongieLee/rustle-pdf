@@ -41,13 +41,44 @@ pub(super) fn clip_start(s: &str, max: usize) -> String {
     }
 }
 
+/// Windows 下去掉 `std::fs::canonicalize` 产生的 `\\?\` 扩展路径前缀
+pub(super) fn strip_verbatim_str(s: &str) -> String {
+    if cfg!(target_os = "windows") {
+        if let Some(rest) = s.strip_prefix(r"\\?\UNC\") {
+            return format!(r"\\{rest}");
+        }
+        if let Some(rest) = s.strip_prefix(r"\\?\") {
+            return rest.to_string();
+        }
+    }
+    s.to_string()
+}
+
+/// Windows 下去掉 PathBuf 的 `\\?\` 扩展路径前缀
+pub(super) fn strip_verbatim_path(path: std::path::PathBuf) -> std::path::PathBuf {
+    if cfg!(target_os = "windows") {
+        if let Some(s) = path.to_str() {
+            let stripped = strip_verbatim_str(s);
+            if stripped.len() != s.len() {
+                return std::path::PathBuf::from(stripped);
+            }
+        }
+    }
+    path
+}
+
 /// 文件所在目录的显示文本：用户主目录缩写为 ~，过长时截断开头
 pub(super) fn display_dir(path: &std::path::Path) -> String {
     let parent = path
         .parent()
-        .map(|p| p.display().to_string())
+        .map(|p| strip_verbatim_str(&p.display().to_string()))
         .unwrap_or_default();
-    let shown = match std::env::var("HOME") {
+    let home_var = if cfg!(target_os = "windows") {
+        "USERPROFILE"
+    } else {
+        "HOME"
+    };
+    let shown = match std::env::var(home_var) {
         Ok(home) if !home.is_empty() && parent.starts_with(&home) => {
             format!("~{}", &parent[home.len()..])
         }

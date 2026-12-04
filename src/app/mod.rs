@@ -183,13 +183,20 @@ impl App {
 
 /// 启动应用
 pub fn run() -> iced::Result {
+    let default_font = if cfg!(target_os = "windows") {
+        "Microsoft YaHei"
+    } else {
+        "PingFang SC"
+    };
+    let icon = window::icon::from_file_data(include_bytes!("../../assets/icon.png"), None).ok();
     iced::application("Rustle", App::update, App::view)
         .subscription(App::subscription)
-        .default_font(Font::with_name("PingFang SC"))
+        .default_font(Font::with_name(default_font))
         .theme(|_| style::theme())
         .window(window::Settings {
             size: Size::new(DEFAULT_W, DEFAULT_H),
             min_size: Some(Size::new(MIN_W, MIN_H)),
+            icon,
             ..window::Settings::default()
         })
         .run_with(App::new)

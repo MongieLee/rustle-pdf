@@ -63,8 +63,9 @@ Rustle is a light desktop reader with a clean interface. The UI is built with [i
 git clone https://github.com/MongieLee/rustle-pdf.git
 cd rustle-pdf
 
-# Download libpdfium.dylib into ./lib (only needed once)
-./scripts/get-pdfium.sh
+# Download PDFium into ./lib (only needed once)
+./scripts/get-pdfium.sh          # macOS (libpdfium.dylib)
+# .\scripts\get-pdfium.ps1       # Windows PowerShell (pdfium.dll)
 
 # Run
 cargo run --release                      # start on the welcome screen

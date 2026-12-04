@@ -21,10 +21,16 @@ pub struct History {
 }
 
 fn file_path() -> Option<PathBuf> {
-    let home = std::env::var_os("HOME").map(PathBuf::from)?;
-    let dir = if cfg!(target_os = "macos") {
-        home.join("Library/Application Support/rustle-pdf")
+    let dir = if cfg!(target_os = "windows") {
+        std::env::var_os("APPDATA")
+            .map(PathBuf::from)?
+            .join("rustle-pdf")
+    } else if cfg!(target_os = "macos") {
+        std::env::var_os("HOME")
+            .map(PathBuf::from)?
+            .join("Library/Application Support/rustle-pdf")
     } else {
+        let home = std::env::var_os("HOME").map(PathBuf::from)?;
         std::env::var_os("XDG_CONFIG_HOME")
             .map(PathBuf::from)
             .unwrap_or_else(|| home.join(".config"))

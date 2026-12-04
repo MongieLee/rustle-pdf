@@ -235,9 +235,13 @@ fn bind_pdfium() -> Result<Pdfium, String> {
     Pdfium::bind_to_system_library()
         .map(Pdfium::new)
         .map_err(|e| {
-            format!(
-                "无法加载 pdfium 动态库（{e}）。请运行 scripts/get-pdfium.sh 下载 libpdfium.dylib 到 lib/ 目录。"
-            )
+            if cfg!(target_os = "windows") {
+                format!("无法加载 pdfium 动态库（{e}）。请下载 pdfium.dll 并放到 lib/ 目录或程序同级目录。")
+            } else {
+                format!(
+                    "无法加载 pdfium 动态库（{e}）。请运行 scripts/get-pdfium.sh 下载 libpdfium.dylib 到 lib/ 目录。"
+                )
+            }
         })
 }
 

@@ -8,7 +8,7 @@ use iced::Task;
 
 use crate::app::consts::{password_id, scroll_id};
 use crate::app::message::{Message, Tab};
-use crate::app::util::{file_label, sleep_future};
+use crate::app::util::{file_label, sleep_future, strip_verbatim_path};
 use crate::app::{App, PasswordPrompt};
 use crate::pdf::{DocInfo, OpenError};
 
@@ -43,7 +43,7 @@ impl App {
         }
 
         // 统一成绝对路径，避免同一文件因相对路径不同在历史里重复
-        let path = std::fs::canonicalize(&path).unwrap_or(path);
+        let path = strip_verbatim_path(std::fs::canonicalize(&path).unwrap_or(path));
         self.password_prompt = None;
         self.start_open(path, None)
     }

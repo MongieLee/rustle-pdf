@@ -61,8 +61,9 @@ Rustle 是一个界面简洁的桌面阅读器。界面基于 [iced](https://ice
 git clone https://github.com/MongieLee/rustle-pdf.git
 cd rustle-pdf
 
-# 下载 libpdfium.dylib 到 ./lib（只需要做一次）
-./scripts/get-pdfium.sh
+# 下载 PDFium 动态库到 ./lib（只需要做一次）
+./scripts/get-pdfium.sh          # macOS (libpdfium.dylib)
+# .\scripts\get-pdfium.ps1       # Windows PowerShell (pdfium.dll)
 
 # 运行
 cargo run --release                      # 进入欢迎页
