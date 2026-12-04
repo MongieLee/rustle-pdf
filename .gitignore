@@ -1,0 +1,38 @@
+# ---- Rust 构建产物 ----
+/target
+
+# ---- 打包产物 ----
+/dist
+*.dmg
+*.app
+
+# ---- pdfium 动态库（由 scripts/get-pdfium.sh 下载，不要提交）----
+/lib
+*.dylib
+*.so
+*.dll
+
+# ---- 测试用 PDF（可能很大，也可能含隐私内容）----
+*.pdf
+
+# ---- 系统文件 ----
+.DS_Store
+._*
+.AppleDouble
+.Spotlight-V100
+.Trashes
+Thumbs.db
+
+# ---- 编辑器 / IDE ----
+.zed/
+.vscode/
+.idea/
+*.swp
+*~
+
+# ---- 日志与临时文件 ----
+*.log
+*.tmp
+
+# ---- AI 助手说明（不入库，手动同步到其他机器）----
+CLAUDE.md

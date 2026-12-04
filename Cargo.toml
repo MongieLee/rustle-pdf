@@ -1,0 +1,23 @@
+[package]
+name = "rustle-pdf"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.82"
+description = "A fast, minimal PDF viewer for macOS, built with Rust, iced and pdfium"
+license = "MIT"
+repository = "https://github.com/MongieLee/rustle-pdf"
+readme = "README.md"
+keywords = ["pdf", "viewer", "iced", "pdfium", "gui"]
+categories = ["gui", "visualization"]
+
+[dependencies]
+iced = { version = "0.13", features = ["image", "canvas"] }
+pdfium-render = "0.8"
+rfd = "0.15"
+
+[profile.dev]
+# 调试模式下渲染 GUI 很慢，适度优化依赖
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 3
