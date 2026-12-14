@@ -172,7 +172,7 @@ impl App {
         app.worker.set_gen(app.gen);
         app.refresh_missing();
 
-        // 支持命令行参数：rustle-pdf file.pdf
+        // 支持命令行参数：Rustle file.pdf
         let task = match std::env::args().nth(1) {
             Some(p) => Task::done(Message::Picked(Some(PathBuf::from(p)))),
             None => Task::none(),

@@ -13,7 +13,6 @@ $Root = Split-Path -Parent $PSScriptRoot
 Set-Location $Root
 
 $AppName = "Rustle"
-$BinName = "rustle-pdf"
 $VersionLine = Select-String -Path "Cargo.toml" -Pattern '^version\s*=\s*"([^"]+)"' | Select-Object -First 1
 if (-not $VersionLine) {
     throw "无法从 Cargo.toml 读取版本号"
@@ -44,7 +43,7 @@ if (Test-Path $AppDir) {
 }
 New-Item -ItemType Directory -Force -Path $AppDir | Out-Null
 
-Copy-Item "target/release/$BinName.exe" (Join-Path $AppDir "$AppName.exe") -Force
+Copy-Item "target/release/$AppName.exe" -Destination $AppDir -Force
 Copy-Item "lib\pdfium.dll" (Join-Path $AppDir "pdfium.dll") -Force
 if (Test-Path "LICENSE") {
     Copy-Item "LICENSE" (Join-Path $AppDir "LICENSE") -Force

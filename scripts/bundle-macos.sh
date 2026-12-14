@@ -9,7 +9,6 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 APP_NAME="Rustle"
-BIN_NAME="rustle-pdf"
 BUNDLE_ID="com.mongielee.rustle"
 VERSION="$(grep -m1 '^version' Cargo.toml | sed -E 's/.*"(.*)".*/\1/')"
 OUT="dist"
@@ -33,7 +32,7 @@ cargo build --release
 echo "==> 组装 $APP"
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Frameworks" "$APP/Contents/Resources"
-cp "target/release/$BIN_NAME" "$APP/Contents/MacOS/$BIN_NAME"
+cp "target/release/$APP_NAME" "$APP/Contents/MacOS/$APP_NAME"
 cp lib/libpdfium.dylib "$APP/Contents/Frameworks/libpdfium.dylib"
 
 # 4. 图标：assets/icon.png (1024x1024) -> AppIcon.icns
@@ -58,7 +57,7 @@ cat > "$APP/Contents/Info.plist" <<EOF
   <key>CFBundleName</key><string>$APP_NAME</string>
   <key>CFBundleDisplayName</key><string>$APP_NAME</string>
   <key>CFBundleIdentifier</key><string>$BUNDLE_ID</string>
-  <key>CFBundleExecutable</key><string>$BIN_NAME</string>
+  <key>CFBundleExecutable</key><string>$APP_NAME</string>
   <key>CFBundlePackageType</key><string>APPL</string>
   <key>CFBundleShortVersionString</key><string>$VERSION</string>
   <key>CFBundleVersion</key><string>$VERSION</string>

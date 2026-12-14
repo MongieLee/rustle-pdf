@@ -3308,10 +3308,11 @@ dependencies = [
 ]
 
 [[package]]
-name = "rustle-pdf"
+name = "rustle"
 version = "0.1.0"
 dependencies = [
  "iced",
+ "objc2-foundation 0.3.2",
  "pdfium-render",
  "rfd",
  "winresource",
